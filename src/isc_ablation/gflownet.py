@@ -291,11 +291,11 @@ def train_gflownet(gfn, isc_model, context_features, task_idx,
     """
     d = gfn.d
     if replay_capacity is None:
-        replay_capacity = int(0.01 * 2 ** d)
+        replay_capacity = max(int(0.01 * 2 ** d), 1000)
 
     gfn = gfn.to(device)
     isc_model = isc_model.to(device)
-    isc_model.eval()
+    nn.Module.train(isc_model, False)  # Can't call .eval() because ISCModel overrides .train()
 
     optimizer = torch.optim.Adam(gfn.parameters(), lr=lr)
     replay = ReplayBuffer(replay_capacity)

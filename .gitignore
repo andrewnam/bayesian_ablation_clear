@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 *.egg-info/
 .claude/worktrees/
+config.yaml
+data/
+results/

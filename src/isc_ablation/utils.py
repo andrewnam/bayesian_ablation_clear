@@ -1,7 +1,48 @@
 import random
+from pathlib import Path
+
 import numpy as np
 import torch
 import pandas as pd
+import yaml
+
+
+def load_config(config_path=None):
+    """Load config.yaml and return a dict with resolved paths.
+
+    Searches for config.yaml by walking up from this file's directory.
+    All relative paths are resolved relative to the config file's location.
+    Returns dict with 'data_dir', 'results_dir' as Path objects and 'device' as str.
+    """
+    if config_path is None:
+        # Walk up from this file to find config.yaml
+        search = Path(__file__).resolve().parent
+        while search != search.parent:
+            candidate = search / 'config.yaml'
+            if candidate.exists():
+                config_path = candidate
+                break
+            search = search.parent
+        if config_path is None:
+            raise FileNotFoundError(
+                "config.yaml not found. Copy config.yaml.example to config.yaml and edit paths."
+            )
+
+    config_path = Path(config_path).resolve()
+    with open(config_path) as f:
+        cfg = yaml.safe_load(f)
+
+    root = config_path.parent
+    cfg['data_dir'] = (root / cfg['data_dir']).resolve()
+    cfg['results_dir'] = (root / cfg['results_dir']).resolve()
+
+    # Resolve device
+    device = cfg.get('device', 'auto')
+    if device == 'auto':
+        device = 'cuda' if torch.cuda.is_available() else 'cpu'
+    cfg['device'] = device
+
+    return cfg
 
 
 def seed_all(seed):

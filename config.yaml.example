@@ -1,0 +1,11 @@
+# Paths are relative to this config file's directory.
+# Override per-machine by editing this file (it's gitignored).
+
+# Raw input data (context_features.pt, tasks.tsv, animal_features_raw.csv)
+data_dir: data/
+
+# All outputs: trained models, mask evaluations, GFN results, figures, processed stats
+results_dir: results/
+
+# Device: "auto" picks CUDA if available, else CPU. Or set "cpu" / "cuda:0" / etc.
+device: auto

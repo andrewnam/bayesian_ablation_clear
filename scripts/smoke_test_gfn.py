@@ -38,8 +38,8 @@ def main():
         dim_task_embedding=dim_task_embedding,
         dim_context_dependent=32,
     )
-    model.train(context_features, num_epochs=5, batch_size=32, lr=0.01, null_task=True, show_pbar=False)
-    torch.nn.Module.train(model, False)  # ISCModel.train() overrides nn.Module.train()
+    model.fit(context_features, num_epochs=5, batch_size=32, lr=0.01, null_task=True, show_pbar=False)
+    model.eval()
     print("   ISC model trained.\n")
 
     # Create GFlowNet

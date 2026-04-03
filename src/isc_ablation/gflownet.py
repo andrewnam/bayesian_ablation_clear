@@ -295,7 +295,7 @@ def train_gflownet(gfn, isc_model, context_features, task_idx,
 
     gfn = gfn.to(device)
     isc_model = isc_model.to(device)
-    nn.Module.train(isc_model, False)  # Can't call .eval() because ISCModel overrides .train()
+    isc_model.eval()
 
     optimizer = torch.optim.Adam(gfn.parameters(), lr=lr)
     replay = ReplayBuffer(replay_capacity)

@@ -3,5 +3,4 @@ __pycache__/
 *.egg-info/
 .claude/worktrees/
 config.yaml
-data/
 results/

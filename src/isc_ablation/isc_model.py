@@ -71,11 +71,14 @@ class ISCModel(nn.Module):
         h = self.nonlinearity(self.linear_ctx(h))
         return self.linear_object_out(h_obj), self.linear_ctx_out(h)
     
-    def train(self, context_features, num_epochs=30, batch_size=64, lr=.05, null_task=False, eval_frequency=0, show_pbar=True):
+    def fit(self, context_features, num_epochs=30, batch_size=64, lr=.05, null_task=False, eval_frequency=0, show_pbar=True):
+        """Train the ISC model.
+
+        Args:
+            null_task: If True, add a null task to the training data.
+                The null task representation is all zeros and trained to predict all zeros.
         """
-        null_task: If True, add a null task to the training data
-            The null task representation is all zeros and trained to predict all zeros.
-        """
+        nn.Module.train(self, True)
         optimizer = optim.Adam(self.parameters(), lr=lr)
         criterion = nn.BCEWithLogitsLoss()
         dataset = ISCDataset(context_features.to(self.device))

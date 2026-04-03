@@ -24,9 +24,20 @@ def load_config(config_path=None):
                 break
             search = search.parent
         if config_path is None:
-            raise FileNotFoundError(
-                "config.yaml not found. Copy config.yaml.example to config.yaml and edit paths."
-            )
+            # Auto-create from example if available
+            search = Path(__file__).resolve().parent
+            while search != search.parent:
+                example = search / 'config.yaml.example'
+                if example.exists():
+                    import shutil
+                    config_path = search / 'config.yaml'
+                    shutil.copy(example, config_path)
+                    break
+                search = search.parent
+            if config_path is None:
+                raise FileNotFoundError(
+                    "config.yaml not found. Copy config.yaml.example to config.yaml and edit paths."
+                )
 
     config_path = Path(config_path).resolve()
     with open(config_path) as f:

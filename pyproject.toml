@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isc-ablation"
+version = "0.1.0"
+description = "Ablation mask distributions for interpreting task representations in neural networks"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "pandas",
+    "pyarrow",
+    "matplotlib",
+    "plotnine",
+    "mizani",
+    "einops",
+    "tqdm",
+    "geomloss",
+    "frozendict",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+notebooks = ["ipython", "notebook", "jupyter", "jupyterlab"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

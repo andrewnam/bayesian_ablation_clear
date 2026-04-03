@@ -1,0 +1,37 @@
+task_id	category	name	shortname
+0	Entity Attributes	Systemic	E-sys
+1	Introspective Attributes	Evaluation	I-eval
+2	Entity Attributes	External Surface Feature (Non-Visual)	E-exsurfNV
+3	Entity Attributes	External Surface Feature (Visual)	E-exsurfV
+4	Situational Attributes	Manner	S-manner
+5	Entity Attributes	Internal Surface Feature (Non-Visual)	E-insurfNV
+6	Entity Attributes	External Component	E-excomp
+7	Entity Attributes	Quantity	E-quant
+8	Entity Attributes	Internal Component	E-incomp
+9	Situational Attributes	Function	S-function
+10	Taxonomic Category	Superordinate Category	C-super
+11	Situational Attributes	Action	S-action
+12	Entity Attributes	Behavior	E-beh
+13	Situational Attributes	Object	S-object
+14	Situational Attributes	Location	S-loc
+15	Taxonomic Category	Coordinate Category	C-coord
+16	Entity Attributes	Internal Surface Feature (Visual)	E-insurfV
+17	Entity Attributes	Larger Whole	E-whole
+18	Introspective Attributes	Contingency	I-contin
+19	Entity Attributes	Abstract	E-abstract
+20	Taxonomic Category	Synonym	C-syn
+21	Lexical Attributes	Expression	LEX-exp
+22	Situational Attributes	Living	S-living
+23	Situational Attributes	Social Artifact	S-socart
+24	Situational Attributes	Event	S-event
+25	Lexical Attributes	Forward Completion	LEX-fcc
+26	Situational Attributes	Time	S-time
+27	Situational Attributes	Physical State	S-physt
+28	Situational Attributes	Person	S-person
+29	Introspective Attributes	Affect/Emotion	I-emot
+30	Taxonomic Category	Subordinate Category	C-subord
+31	Entity Attributes	Material	E-mat
+32	Situational Attributes	Building	S-build
+33	Additional Tasks	Size	A-Size
+34	Additional Tasks	Category	A-Category
+35	Additional Tasks	Name	A-Name
